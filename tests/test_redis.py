@@ -117,3 +117,38 @@ class Commands(unittest.TestCase):
                    ("EXPIRE a 4", "(integer) 1"),
                    ("SET a bb", "(error) OOM command not allowed when used_memory > 'maxmemory'"),
                    ("TTL a", "(integer) 4"), ("GET a", '"b"'))
+
+
+class RehashTests(unittest.TestCase):
+    def test_reuse_collision_nodes(self):
+        h = HashMap()
+        for key in "aiqxyz":
+            h.put(key, key)
+        a, i, q = (h._find_node(k) for k in "aiq")
+        old = a.owner
+        self.assertIs(i.owner, old)
+        self.assertIs(q.owner, old)
+        h.put("a", "updated")
+        self.assertIs(h._find_node("a"), a)
+        h.put("b", "trigger")
+        self.assertEqual(h.size(), 7)
+        self.assertEqual(h.get("a"), "updated")
+        self.assertIs(old.head.next, old.tail)
+        for key, node, index in (("a", a, 1), ("i", i, 9), ("q", q, 1)):
+            self.assertIs(h._find_node(key), node)
+            self.assertIs(node.owner, h.buckets[index])
+            self.assertIs(node.prev.next, node)
+            self.assertIs(node.next.prev, node)
+
+    def test_rehash_preserves_lru_and_timer(self):
+        db = MiniRedis(lambda: 0)
+        db.execute("SET i value")
+        db.execute("EXPIRE i 3")
+        entry = db.store.get("i")
+        timer, lru = entry.timer, entry.lru_node
+        for k in "aqxyzb":
+            db.execute("SET " + k + " v")
+        self.assertIs(db.store.get("i"), entry)
+        self.assertIs(entry.timer, timer)
+        self.assertIs(db.lru.tail.prev, lru)
+        self.assertEqual(db.execute("TTL i"), "(integer) 3")

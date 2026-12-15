@@ -32,30 +32,32 @@ class HashMap:
         node = self._find_node(key)
         return node.data[1] if node else None
 
-    def _insert(self, pair):
-        i = my_hash(pair[0]) % len(self.buckets)
+    def _chain_for(self, key):
+        i = my_hash(key) % len(self.buckets)
         if self.buckets[i] is None:
             self.buckets[i] = DoublyLinkedList()
-        self.buckets[i].insert_front(pair)
+        return self.buckets[i]
 
     def put(self, key, value):
         node = self._find_node(key)
         if node:
             node.data = (key, value)
             return
-        self._insert((key, value))
+        self._chain_for(key).insert_front((key, value))
         self._size += 1
         if self._size * 4 > len(self.buckets) * 3:
             self._resize()
 
     def _resize(self):
-        """용량이 바뀌면 인덱스를 다시 계산한다. 원소 수는 그대로다."""
+        """기존 체인 노드를 새 버킷으로 옮긴다. 원소 수는 그대로다."""
         old = self.buckets
         self.buckets = [None] * (2 * len(old))
         for chain in old:
             if chain:
-                for node in chain:
-                    self._insert(node.data)
+                # 이동 시 next가 바뀌므로 매번 옛 체인의 첫 노드를 읽는다.
+                while chain.head.next is not chain.tail:
+                    node = chain.head.next
+                    self._chain_for(node.data[0]).transfer_front(node)
 
     def remove(self, key):
         node = self._find_node(key)

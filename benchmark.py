@@ -13,6 +13,7 @@ def run(n=100000):
     start = perf_counter()
     result = db.execute("KEYS")
     print("KEYS", round(perf_counter() - start, 4), "s")
+    print("KEYS UTF-8 bytes (LF, no trailing newline)", len(result.encode("utf-8")))
     assert result.count("\n") + 1 == db.store.size() == n
     buckets = db.store.buckets
     lengths = [sum(1 for _ in chain) if chain else 0 for chain in buckets]

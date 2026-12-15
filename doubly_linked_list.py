@@ -51,3 +51,10 @@ class DoublyLinkedList:
         while node is not self.tail:
             yield node
             node = node.next
+
+    def transfer_front(self, node):
+        """기존 리스트에서 노드를 분리해 이 리스트 맨 앞에 다시 연결한다."""
+        if node.owner is None:
+            raise ValueError("detached node")
+        node.owner.remove_node(node)
+        return self._before(self.head.next, node)
