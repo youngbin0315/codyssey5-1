@@ -1,0 +1,18 @@
+CONFIG SET maxmemory 4
+SET a 1
+SET b 2
+GET a
+EXISTS b
+SET c 3
+GET b
+INFO memory
+EXPIRE a 60
+SET a 1234
+GET a
+TTL a
+SET a x
+TTL a
+EXPIRE a 0
+TTL a
+INFO memory
+quit
