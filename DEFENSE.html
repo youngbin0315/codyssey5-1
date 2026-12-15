@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini Redis · 구두 평가 17문항</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f2;color:#1a2d32;font:16px/1.8 "Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}header{background:#102f34;color:white;padding:40px 6vw}header>div,main{max-width:1140px;margin:auto}h1{font-size:clamp(28px,4vw,46px);margin:8px 0;letter-spacing:-.055em;line-height:1.35}header p{color:#d3e4e1;margin:12px 0 22px}header a,button{display:inline-block;border:1px solid #709491;color:white;background:transparent;border-radius:8px;padding:7px 13px;margin:3px 5px 3px 0;font:inherit;font-size:14px;cursor:pointer}header a:hover,button:hover{background:#255059}a{color:#126459;text-decoration:none}a:hover{text-decoration:underline}b,aside span,small{font:600 13px/1.6 Consolas,monospace}header b{letter-spacing:.14em;color:#86e6c5}main{display:grid;grid-template-columns:232px minmax(0,1fr);gap:32px;padding:24px 12px}aside{position:sticky;top:12px;max-height:95vh;overflow:auto;align-self:start;padding:0 10px}aside a{display:block;color:#385057;font-size:14px;padding:3px}aside span{color:#19765f;margin-right:10px}aside strong{display:block;margin:14px 0 4px}article{background:white;border:1px solid #dce4dd;border-radius:16px;margin-bottom:22px;padding:clamp(18px,4vw,38px);scroll-margin:14px}article:target{border-color:#168469}article>b,h3,summary{color:#136754}em{color:#8e4910;background:#fff1da;font: bold 13px sans-serif;padding:5px 10px;border-radius:6px;margin-left:10px}h2{font-size:clamp(21px,2.4vw,27px);line-height:1.48;letter-spacing:-.035em;margin:10px 0 18px}h3{font-size:14px;margin:0 0 4px}section{background:#edf7f1;padding:15px 19px;border-radius:10px}summary{cursor:pointer;font-weight:bold;margin-top:20px}pre{background:#152f36;color:#d5f5e6;border-radius:10px;padding:18px;white-space:pre-wrap;word-break:break-word;font:14px/1.8 Consolas,monospace}footer{border-top:1px solid #e1e7e7;padding-top:16px;margin-top:20px}footer a{display:inline-block;font-size:14px;padding:6px 12px;border:1px solid #d7e3df;border-radius:8px;margin:4px 6px 0 0}small{display:block;color:#506768;font-size:12px}aside a:focus,aside a:hover{background:#dceee6}header a:first-of-type{background:#a1ecc9;color:#173634}
+@media(max-width:800px){main{display:block}aside{position:static;max-height:none;margin-bottom:20px;columns:2}aside div{break-inside:avoid}header{padding:24px 5vw}aside a{font-size:13px}aside span{margin-right:4px}}
+@media print{aside,header a,button{display:none}main,header,article{display:block;background:white;color:black;padding:0}header p,header b{color:#333}article{break-before:page;border:0}article:first-child{break-before:auto}pre{color:black;border:1px solid #aaa}body{font-size:11pt}footer a{padding:3px}}
+</style></head><body>
+<header id="top"><div><b>CODYSSEY 5-1 &nbsp; / &nbsp; MINI REDIS</b><h1>Mini Redis 구두 평가 연습장</h1>
+<p>4개 항목 · 17문항 &nbsp; | &nbsp; 답변을 가리고 먼저 설명해 보세요. 각 답변 아래에서 GitHub 코드와 테스트를 열 수 있습니다.</p>
+<a href="#q8">08 충돌 노드 재사용</a><a href="#q16">16 샤딩과 I/O</a><button id="toggle">답변 모두 가리기</button><button onclick="window.print()">인쇄 / PDF</button><a href="https://github.com/youngbin0315/codyssey5-1" target="_blank" rel="noopener">GitHub ↗</a></div></header>
+<main><aside><div><strong>항목 1 · 기능 시연</strong><a href="#q1"><span>01</span>기본 명령 6개</a><a href="#q2"><span>02</span>LRU 자동 제거</a><a href="#q3"><span>03</span>메모리 집계</a><a href="#q4"><span>04</span>TTL과 만료</a><a href="#q5"><span>05</span>에러와 OOM</a></div><div><strong>항목 2 · 자료구조</strong><a href="#q6"><span>06</span>이중 연결 리스트</a><a href="#q7"><span>07</span>해시 함수</a><a href="#q8"><span>08</span>충돌과 체이닝</a><a href="#q9"><span>09</span>버킷 2배 확장</a></div><div><strong>항목 3 · 동작 원리</strong><a href="#q10"><span>10</span>두 구조의 역할</a><a href="#q11"><span>11</span>평균 O(1)의 조건</a><a href="#q12"><span>12</span>최소 힙과 시간</a><a href="#q13"><span>13</span>퇴출 단계별 계산</a><a href="#q14"><span>14</span>GET 전체 흐름</a></div><div><strong>항목 4 · 확장 설계</strong><a href="#q15"><span>15</span>LFU로 바꾼다면</a><a href="#q16"><span>16</span>10만 건의 병목</a><a href="#q17"><span>17</span>메모리 비교의 공정성</a></div><a href="#top">↑ 처음으로</a></aside><div>
+<article id="q1">
+<b>Q01 · 기능 시연 / 원 질문</b>
+<h2>String 타입 기본 동작: SET, GET, DEL, EXISTS, DBSIZE, KEYS 명령어가 모두 정상 동작하는가?</h2><section><h3>질문 풀이</h3>한 키를 넣고 조회하고 지우는 동안 값과 개수가 어떻게 변하는지 보여 주세요.</section>
+<details open><summary>답변 · 현재 구현</summary><p>SET은 문자열을 저장하고 OK를 돌려줍니다. 같은 키에 다시 저장하면 값만 바뀌고 키 수는 그대로입니다. GET은 값을 따옴표로 감싸 보여 주며 키가 없으면 (nil)을 반환합니다. EXISTS는 값의 내용과 상관없이 키가 있으면 1, 없으면 0입니다.</p><p>DBSIZE는 현재 키 개수, KEYS는 전체 키 목록입니다. 순서는 정해져 있지 않습니다. DEL은 실제로 지웠을 때만 1을 반환합니다. 빈 문자열도 저장된 값이므로 GET의 ""와 (nil)을 구분합니다.</p><pre>SET name "Alice Kim"  → OK
+GET name              → "Alice Kim"
+EXISTS name           → (integer) 1
+DBSIZE                → (integer) 1
+KEYS                  → 1. "name"
+DEL name              → (integer) 1
+DEL name              → (integer) 0
+KEYS                  → (empty array)</pre>
+<footer><h3>GitHub에서 근거 확인</h3><a target="_blank" rel="noopener" href="https://github.com/youngbin0315/codyssey5-1/blob/143bf3e20d3a84b5647068caf7e4e31edf146686/mini_redis.py#L125-L143">기본 명령 분기 ↗<small>mini_redis.py · 125–143</small></a><a target="_blank" rel="noopener" href="https://github.com/youngbin0315/codyssey5-1/blob/143bf3e20d3a84b5647068caf7e4e31edf146686/tests/test_redis.py#L61-L68">문자열 테스트 ↗<small>tests/test_redis.py · 61–68</small></a></footer></details></article>
+<article id="q2">
+<b>Q02 · 기능 시연 / 원 질문</b>
+<h2>LRU 자동 제거: maxmemory 설정 후 제한 초과 시 가장 오래된 키가 자동 제거되는가?</h2><section><h3>질문 풀이</h3>여기서 오래됐다는 말은 마지막 사용 시점이 가장 이르다는 뜻입니다. GET 한 번으로 결과가 바뀌는지 확인하세요.</section>
+<details open><summary>답변 · 현재 구현</summary><p>성공한 SET과 GET은 해당 키를 리스트 맨 앞으로 보냅니다. 뒤쪽에는 가장 오랫동안 쓰지 않은 키가 남습니다. 사용량이 제한과 같을 때는 유지하고, 초과하면 뒤에서부터 충분한 공간이 생길 때까지 지웁니다.</p><p>아래에서 a와 b는 각각 2바이트입니다. GET a 직후에는 a가 가장 최근입니다. EXISTS b는 순서를 바꾸지 않으므로 c를 넣으면 b가 사라집니다. GET a를 빼면 a가 사라집니다.</p><pre>CONFIG SET maxmemory 4
+SET a 1          → 최근순 [a]
+SET b 2          → 최근순 [b, a]
+GET a            → 최근순 [a, b]
+EXISTS b         → 최근순 [a, b]
+SET c 3          → 최근순 [c, a]
+GET b            → (nil)</pre>
+<footer><h3>GitHub에서 근거 확인</h3><a target="_blank" rel="noopener" href="https://github.com/youngbin0315/codyssey5-1/blob/143bf3e20d3a84b5647068caf7e4e31edf146686/mini_redis.py#L73-L88">퇴출 반복문 ↗<small>mini_redis.py · 73–88</small></a><a target="_blank" rel="noopener" href="https://github.com/youngbin0315/codyssey5-1/blob/143bf3e20d3a84b5647068caf7e4e31edf146686/scenarios/defense.txt#L1-L7">시연 입력 ↗<small>scenarios/defense.txt · 1–7</small></a><a target="_blank" rel="noopener" href="https://github.com/youngbin0315/codyssey5-1/blob/143bf3e20d3a84b5647068caf7e4e31edf146686/tests/test_redis.py#L69-L80">LRU 테스트 ↗<small>tests/test_redis.py · 69–80</small></a></footer></details></article>
+<article id="q3">
+<b>Q03 · 기능 시연 / 원 질문</b>
+<h2>메모리 정보 확인: INFO memory에서 used_memory/maxmemory/evicted_keys가 규칙에 맞게 출력되는가?</h2><section><h3>질문 풀이</h3>세 숫자를 직접 계산해 실제 출력과 비교하는 문제입니다.</section>
+<details open><summary>답변 · 현재 구현</summary><p>used_memory는 살아 있는 모든 키와 값을 UTF-8로 바꾼 뒤 바이트 수를 합한 값입니다. 입력을 감싼 따옴표와 노드, 포인터 비용은 제외합니다. 예를 들어 한글 ‘한’은 3바이트이고 ‘a b’는 공백까지 3바이트라 합은 6입니다.</p><p>maxmemory는 바이트 단위 제한이며 0이면 무제한입니다. evicted_keys는 공간 부족 때문에 지운 누적 개수입니다. DEL이나 시간 만료로 키가 사라지면 사용량만 줄어듭니다.</p><pre>SET 한 "a b"
+INFO memory
+used_memory:6
+maxmemory:0
+evicted_keys:0</pre>
+<footer><h3>GitHub에서 근거 확인</h3><a target="_blank" rel="noopener" href="https://github.com/youngbin0315/codyssey5-1/blob/143bf3e20d3a84b5647068caf7e4e31edf146686/mini_redis.py#L78-L88">바이트 계산 ↗<small>mini_redis.py · 78–88</small></a><a target="_blank" rel="noopener" href="https://github.com/youngbin0315/codyssey5-1/blob/143bf3e20d3a84b5647068caf7e4e31edf146686/mini_redis.py#L120-L124">출력 형식 ↗<small>mini_redis.py · 120–124</small></a><a target="_blank" rel="noopener" href="https://github.com/youngbin0315/codyssey5-1/blob/143bf3e20d3a84b5647068caf7e4e31edf146686/tests/test_redis.py#L61-L68">한글 검증 ↗<small>tests/test_redis.py · 61–68</small></a></footer></details></article>
+<article id="q4">
+<b>Q04 · 기능 시연 / 원 질문</b>
+<h2>TTL 관리: EXPIRE/TTL 규칙이 동작하며 만료된 키가 적절히 제거되는가?</h2><section><h3>질문 풀이</h3>기한이 없는 키와 이미 사라진 키를 구별하고, 시간이 바뀌는 경계에서 결과를 설명하세요.</section>
+<details open><summary>답변 · 현재 구현</summary><p>EXPIRE는 존재하는 키에 초 단위 기한을 걸면 1, 없는 키에는 0을 반환합니다. 0초 이하로 지정하면 즉시 삭제합니다. TTL은 키가 없으면 -2, 키는 있지만 기한이 없으면 -1, 그 외에는 남은 초를 내림해서 반환합니다.</p><p>명령 처리 직전에 현재 시각까지 만료된 키를 정리합니다. 그래서 0.4초 남았을 때 TTL은 0이지만 GET은 성공합니다. 기한에 도달하면 GET은 (nil)입니다. EXPIRE를 반복하면 새 기한으로 교체하고 SET으로 덮어쓰면 기한을 없앱니다.</p><pre>SET k v       → OK
+TTL k         → (integer) -1
+EXPIRE k 3    → (integer) 1
+2.6초 경과    → TTL k = 0
+3초 경과      → GET k = (nil), TTL k = -2</pre>
+<footer><h3>GitHub에서 근거 확인</h3><a target="_blank" rel="noopener" href="https://github.com/youngbin0315/codyssey5-1/blob/143bf3e20d3a84b5647068caf7e4e31edf146686/mini_redis.py#L144-L161">EXPIRE와 TTL ↗<small>mini_redis.py · 144–161</small></a><a target="_blank" rel="noopener" href="https://github.com/youngbin0315/codyssey5-1/blob/143bf3e20d3a84b5647068caf7e4e31edf146686/mini_redis.py#L54-L71">예약 정리 ↗<small>mini_redis.py · 54–71</small></a><a target="_blank" rel="noopener" href="https://github.com/youngbin0315/codyssey5-1/blob/143bf3e20d3a84b5647068caf7e4e31edf146686/tests/test_redis.py#L81-L101">시계 테스트 ↗<small>tests/test_redis.py · 81–101</small></a></footer></details></article>
+<article id="q5">
+<b>Q05 · 기능 시연 / 원 질문</b>
+<h2>에러 처리: 잘못된 명령/인자/정수 오류/OOM이 표준 형식으로 출력되는가?</h2><section><h3>질문 풀이</h3>실패 메시지의 형식과 실패 후 데이터의 상태를 함께 묻습니다.</section>
+<details open><summary>답변 · 현재 구현</summary><p>먼저 명령 이름과 인자 수를 확인합니다. 초와 메모리 제한은 부호 있는 64비트 범위의 십진 정수로 검사합니다. 음수 제한은 오류이고 음수 만료 시간은 즉시 삭제입니다.</p><p>OOM은 키 하나와 값의 합만으로도 한도를 넘는 경우입니다. 기존 키를 지우기 전에 크기를 검사하므로 실패한 덮어쓰기 때문에 이전 값이나 TTL이 사라지지 않습니다. 아래 마지막 SET은 a와 bb를 합해 3바이트입니다.</p><pre>HELLO
+(error) ERR unknown command 'HELLO'
+GET
+(error) ERR wrong number of arguments for 'GET' command
+CONFIG SET maxmemory abc
+(error) ERR value is not an integer or out of range
+CONFIG SET maxmemory 2
+SET a bb
+(error) OOM command not allowed when used_memory &gt; 'maxmemory'</pre>
+<footer><h3>GitHub에서 근거 확인</h3><a target="_blank" rel="noopener" href="https://github.com/youngbin0315/codyssey5-1/blob/143bf3e20d3a84b5647068caf7e4e31edf146686/mini_redis.py#L90-L119">입력 검사 ↗<small>mini_redis.py · 90–119</small></a><a target="_blank" rel="noopener" href="https://github.com/youngbin0315/codyssey5-1/blob/143bf3e20d3a84b5647068caf7e4e31edf146686/mini_redis.py#L26-L33">정수 검사 ↗<small>mini_redis.py · 26–33</small></a><a target="_blank" rel="noopener" href="https://github.com/youngbin0315/codyssey5-1/blob/143bf3e20d3a84b5647068caf7e4e31edf146686/tests/test_redis.py#L109-L119">오류 테스트 ↗<small>tests/test_redis.py · 109–119</small></a></footer></details></article>
+<article id="q6">
+<b>Q06 · 자료구조 / 원 질문</b>
+<h2>이중 연결 리스트의 노드 구조(prev, next, data)와 핵심 메서드들이 O(1)로 동작하도록 어떻게 구성했는지 설명할 수 있는가?</h2><section><h3>질문 풀이</h3>노드 하나를 지울 때 몇 군데를 수정하는지 손으로 그려 보세요.</section>
+<details open><summary>답변 · 현재 구현</summary><p>prev는 앞 노드, next는 뒤 노드, data는 저장할 내용입니다. owner는 어느 리스트에 속하는지 검사합니다. 양 끝에 데이터가 없는 head와 tail을 두면 첫 항목이나 마지막 항목도 양옆이 있어 같은 방식으로 연결할 수 있습니다.</p><p>insert_front와 insert_back은 양 끝의 이웃 사이에 끼웁니다. remove_front와 remove_back은 끝에서 바로 노드를 골라 remove_node를 호출합니다. move_to_front는 같은 노드를 떼어 앞에 붙입니다. 이미 노드를 알고 있어 바꾸는 연결 수가 일정합니다. 값으로 노드부터 찾아야 하면 O(n)입니다.</p><pre>처음     head ↔ A ↔ B ↔ C ↔ tail
+B 분리   A.next = C    C.prev = A
+결과     head ↔ A ↔ C ↔ tail
+B 이동   head ↔ B ↔ A ↔ C ↔ tail</pre>
+<footer><h3>GitHub에서 근거 확인</h3><a target="_blank" rel="noopener" href="https://github.com/youngbin0315/codyssey5-1/blob/143bf3e20d3a84b5647068caf7e4e31edf146686/doubly_linked_list.py#L1-L20">노드와 연결 ↗<small>doubly_linked_list.py · 1–20</small></a><a target="_blank" rel="noopener" href="https://github.com/youngbin0315/codyssey5-1/blob/143bf3e20d3a84b5647068caf7e4e31edf146686/doubly_linked_list.py#L22-L47">삽입·삭제·이동 ↗<small>doubly_linked_list.py · 22–47</small></a><a target="_blank" rel="noopener" href="https://github.com/youngbin0315/codyssey5-1/blob/143bf3e20d3a84b5647068caf7e4e31edf146686/tests/test_redis.py#L11-L22">연결 검증 ↗<small>tests/test_redis.py · 11–22</small></a></footer></details></article>
+<article id="q7">
+<b>Q07 · 자료구조 / 원 질문</b>
+<h2>해시맵에서 직접 설계한 해시 함수가 어떤 입력을 받아 어떤 과정을 거쳐 인덱스를 만드는지 설명할 수 있는가?</h2><section><h3>질문 풀이</h3>문자열이 배열의 몇 번째 칸으로 변하는지 짧은 키로 계산하세요.</section>
+<details open><summary>답변 · 현재 구현</summary><p>문자열 키를 UTF-8 바이트로 바꿉니다. 0에서 시작해 매번 이전 값에 131을 곱하고 새 바이트를 더합니다. 그래서 같은 글자를 섞은 ab와 ba도 순서가 반영됩니다. 131은 홀수라 2의 거듭제곱 크기의 배열에서 곱셈만으로 하위 비트가 사라지지 않습니다.</p><p>각 단계에 0xffffffff를 적용해 32비트만 남깁니다. 마지막에 상위 16비트를 아래쪽과 XOR로 섞습니다. my_hash가 이 숫자를 반환하면 해시맵에서 버킷 수로 나눈 나머지를 인덱스로 씁니다.</p><pre>"ab" → 97, 98
+0 × 131 + 97 = 97
+97 × 131 + 98 = 12805
+상위 16비트가 0이므로 혼합 후에도 12805
+12805 % 8 = 5번 버킷</pre>
+<footer><h3>GitHub에서 근거 확인</h3><a target="_blank" rel="noopener" href="https://github.com/youngbin0315/codyssey5-1/blob/143bf3e20d3a84b5647068caf7e4e31edf146686/hashmap.py#L4-L9">my_hash ↗<small>hashmap.py · 4–9</small></a><a target="_blank" rel="noopener" href="https://github.com/youngbin0315/codyssey5-1/blob/143bf3e20d3a84b5647068caf7e4e31edf146686/hashmap.py#L21-L26">조회 인덱스 ↗<small>hashmap.py · 21–26</small></a><a target="_blank" rel="noopener" href="https://github.com/youngbin0315/codyssey5-1/blob/143bf3e20d3a84b5647068caf7e4e31edf146686/hashmap.py#L35-L39">삽입 인덱스 ↗<small>hashmap.py · 35–39</small></a></footer></details></article>
+<article id="q8">
+<b>Q08 · 자료구조 / 원 질문</b><em>피드백 반영</em>
+<h2>충돌 해결을 체이닝 방식으로 어떻게 구현했는지(버킷 내부 구조 선택 포함) 설명할 수 있는가?</h2><section><h3>질문 풀이</h3>다른 키가 같은 칸에 들어가도 어느 값을 꺼낼지 구분하는 방법을 묻습니다.</section>
+<details open><summary>답변 · 현재 구현</summary><p>각 버킷은 처음에 비어 있습니다. 처음 저장할 때 그 칸에 이중 연결 리스트를 만들고 (키, 값) 쌍을 넣습니다. 여러 키가 같은 칸을 쓰면 하나의 리스트에 나란히 보관합니다. _find_node가 원래 문자열을 비교합니다. 다른 키의 충돌에는 새 노드가 필요합니다. 같은 키로 HashMap.put을 호출하면 기존 노드의 data만 바꿉니다. CLI의 SET 덮어쓰기는 이전 항목을 지운 후 넣는 별도 경로입니다.</p><p>확장할 때는 옛 체인의 첫 노드를 골라 새 버킷을 계산합니다. transfer_front가 기존 리스트의 remove_node로 떼고 _before로 같은 노드를 다시 연결해 prev, next, owner를 바꿉니다. 이동하면 next가 달라지므로 옛 체인의 첫 노드를 매번 다시 읽습니다. 새 배열과 더미 노드는 만들지만 데이터 노드는 재사용합니다. 테스트에서 assertIs로 같은 객체인지 확인했습니다.</p><pre>8칸     1번  [q] ↔ [i] ↔ [a]
+16칸    1번  [a] ↔ [q]     9번  [i]
+i를 옮긴 뒤에도 노드 자체는 동일합니다.
+a와 q는 여전히 충돌하므로 원래 키를 비교합니다.</pre>
+<footer><h3>GitHub에서 근거 확인</h3><a target="_blank" rel="noopener" href="https://github.com/youngbin0315/codyssey5-1/blob/143bf3e20d3a84b5647068caf7e4e31edf146686/hashmap.py#L21-L26">키 비교 ↗<small>hashmap.py · 21–26</small></a><a target="_blank" rel="noopener" href="https://github.com/youngbin0315/codyssey5-1/blob/143bf3e20d3a84b5647068caf7e4e31edf146686/hashmap.py#L35-L60">삽입과 재배치 ↗<small>hashmap.py · 35–60</small></a><a target="_blank" rel="noopener" href="https://github.com/youngbin0315/codyssey5-1/blob/143bf3e20d3a84b5647068caf7e4e31edf146686/doubly_linked_list.py#L55-L60">transfer_front ↗<small>doubly_linked_list.py · 55–60</small></a><a target="_blank" rel="noopener" href="https://github.com/youngbin0315/codyssey5-1/blob/143bf3e20d3a84b5647068caf7e4e31edf146686/tests/test_redis.py#L122-L154">객체 동일성 검증 ↗<small>tests/test_redis.py · 122–154</small></a><a target="_blank" rel="noopener" href="https://github.com/youngbin0315/codyssey5-1/blob/143bf3e20d3a84b5647068caf7e4e31edf146686/DEFENSE.md#L28-L40">답변 근거 ↗<small>DEFENSE.md · 28–40</small></a></footer></details></article>
+<article id="q9">
+<b>Q09 · 자료구조 / 원 질문</b>
+<h2>로드 팩터 0.75 초과 시 "버킷 2배 확장"을 어떤 절차로 수행하는지 설명할 수 있는가?</h2><section><h3>질문 풀이</h3>확장 시점, 기존 키를 다시 배치하는 이유, 데이터가 중복되지 않는 이유를 설명하세요.</section>
+<details open><summary>답변 · 현재 구현</summary><p>로드 팩터는 키 수를 버킷 수로 나눈 값입니다. 처음 8칸에서 6개는 정확히 0.75라 유지합니다. 일곱 번째 새 키를 넣으면 0.875라 16칸으로 늘립니다. 기존 키의 값만 바꾸면 개수는 늘지 않습니다.</p><p>이전 배열을 보관하고 두 배 크기의 배열을 만듭니다. 기존 체인 노드를 새 인덱스로 하나씩 옮깁니다. put을 다시 호출하지 않으므로 키 개수가 늘지 않습니다. Entry가 참조하는 LRU 노드와 힙 예약도 유지합니다. 0.75는 빈 공간과 탐색 비용 사이의 절충입니다.</p><pre>8칸     a → 1    i → 1
+16칸    a → 1    i → 9
+확장 후  7 / 16 = 0.4375</pre>
+<footer><h3>GitHub에서 근거 확인</h3><a target="_blank" rel="noopener" href="https://github.com/youngbin0315/codyssey5-1/blob/143bf3e20d3a84b5647068caf7e4e31edf146686/hashmap.py#L41-L60">put과 확장 ↗<small>hashmap.py · 41–60</small></a><a target="_blank" rel="noopener" href="https://github.com/youngbin0315/codyssey5-1/blob/143bf3e20d3a84b5647068caf7e4e31edf146686/tests/test_redis.py#L23-L37">경계 테스트 ↗<small>tests/test_redis.py · 23–37</small></a><a target="_blank" rel="noopener" href="https://github.com/youngbin0315/codyssey5-1/blob/143bf3e20d3a84b5647068caf7e4e31edf146686/tests/test_redis.py#L143-L154">LRU와 TTL 유지 ↗<small>tests/test_redis.py · 143–154</small></a></footer></details></article>
+<article id="q10">
+<b>Q10 · 동작 원리 / 원 질문</b>
+<h2>LRU 구현에서 "해시맵 + 이중 연결 리스트"가 각각 어떤 역할을 하고, 왜 둘 다 필요한지 설명할 수 있는가?</h2><section><h3>질문 풀이</h3>각 구조를 하나씩 빼면 어떤 작업이 느려질지 생각하세요.</section>
+<details open><summary>답변 · 현재 구현</summary><p>해시맵은 키를 받아 Entry를 찾습니다. Entry는 값과 함께 최근 사용 순서를 나타내는 리스트 노드를 직접 가리킵니다. 리스트 앞은 최근에 쓴 키, 뒤는 가장 오래 쓰지 않은 키입니다.</p><p>리스트만 있으면 이름으로 키를 찾을 때 처음부터 훑을 수 있습니다. 키와 마지막 사용 시각만 해시맵에 저장하면 가장 오래된 시각을 찾으려고 전부 비교해야 합니다. 두 구조를 연결하면 두 탐색을 모두 피합니다.</p><pre>해시맵["a"] → Entry → lru_node ─┐
+                                ↓
+최근순        head ↔ [b] ↔ [a] ↔ tail</pre>
+<footer><h3>GitHub에서 근거 확인</h3><a target="_blank" rel="noopener" href="https://github.com/youngbin0315/codyssey5-1/blob/143bf3e20d3a84b5647068caf7e4e31edf146686/mini_redis.py#L36-L52">Entry와 저장소 ↗<small>mini_redis.py · 36–52</small></a><a target="_blank" rel="noopener" href="https://github.com/youngbin0315/codyssey5-1/blob/143bf3e20d3a84b5647068caf7e4e31edf146686/mini_redis.py#L73-L88">퇴출 후보 ↗<small>mini_redis.py · 73–88</small></a></footer></details></article>
+<article id="q11">
+<b>Q11 · 동작 원리 / 원 질문</b>
+<h2>O(1) LRU 달성 원리를 "조회(해시) + 갱신(리스트 이동)" 관점에서 설명할 수 있는가?</h2><section><h3>질문 풀이</h3>O(1)은 키 수가 늘어도 작업량이 일정하다는 뜻입니다. 그 말이 성립하는 조건까지 답하세요.</section>
+<details open><summary>답변 · 현재 구현</summary><p>먼저 해시로 버킷을 골라 키가 일치하는 Entry를 찾습니다. 키 길이가 제한되고 해시가 고르게 퍼지면 평균 O(1)입니다. 다음에는 lru_node를 바로 떼어 맨 앞에 붙이므로 이 부분은 최악에도 O(1)입니다.</p><p>키가 한 버킷에 몰리면 조회는 O(n)까지 늘어납니다. 긴 문자열 처리와 만료된 키 정리 비용도 따로 듭니다. 확장이 일어나는 삽입 한 번은 느려도 여러 삽입에 나눠 보면 평균 상각 O(1)입니다.</p><pre>GET b 전    [c, b, a]
+GET b 후    [b, c, a]
+b를 찾은 뒤에는 리스트를 다시 훑지 않습니다.</pre>
+<footer><h3>GitHub에서 근거 확인</h3><a target="_blank" rel="noopener" href="https://github.com/youngbin0315/codyssey5-1/blob/143bf3e20d3a84b5647068caf7e4e31edf146686/hashmap.py#L21-L33">해시 조회 ↗<small>hashmap.py · 21–33</small></a><a target="_blank" rel="noopener" href="https://github.com/youngbin0315/codyssey5-1/blob/143bf3e20d3a84b5647068caf7e4e31edf146686/doubly_linked_list.py#L28-L47">노드 이동 ↗<small>doubly_linked_list.py · 28–47</small></a><a target="_blank" rel="noopener" href="https://github.com/youngbin0315/codyssey5-1/blob/143bf3e20d3a84b5647068caf7e4e31edf146686/mini_redis.py#L135-L141">GET ↗<small>mini_redis.py · 135–141</small></a></footer></details></article>
+<article id="q12">
+<b>Q12 · 동작 원리 / 원 질문</b>
+<h2>TTL 관리에 힙을 사용한 이유(가장 빠른 만료를 빠르게 찾는 성질)를 설명할 수 있는가?</h2><section><h3>질문 풀이</h3>가장 이른 기한 하나만 보고 정리를 끝내도 되는 이유를 설명하세요.</section>
+<details open><summary>답변 · 현재 구현</summary><p>최소 힙은 부모가 자식보다 크지 않은 트리입니다. (만료 시각, 키)를 넣으면 루트가 가장 이른 예약입니다. 루트가 아직 미래라면 나머지도 미래라서 검사할 필요가 없습니다. 형제끼리의 순서는 정해져 있지 않습니다.</p><p>최솟값 확인은 O(1), 예약 t개에서 삽입과 제거는 보통 O(log t)입니다. 각 Entry가 예약 위치를 담은 Handle을 가집니다. 교환 때마다 index를 고쳐 두기 때문에 재설정할 때 옛 예약을 검색 없이 찾아 제거합니다.</p><pre>기한    b=3초   a=8초   c=5초
+4초     루트 b 제거 → 다음 루트 c
+5 &gt; 4   정리 종료</pre>
+<footer><h3>GitHub에서 근거 확인</h3><a target="_blank" rel="noopener" href="https://github.com/youngbin0315/codyssey5-1/blob/143bf3e20d3a84b5647068caf7e4e31edf146686/min_heap.py#L17-L42">루트와 위치 교환 ↗<small>min_heap.py · 17–42</small></a><a target="_blank" rel="noopener" href="https://github.com/youngbin0315/codyssey5-1/blob/143bf3e20d3a84b5647068caf7e4e31edf146686/min_heap.py#L44-L68">삽입·삭제 ↗<small>min_heap.py · 44–68</small></a><a target="_blank" rel="noopener" href="https://github.com/youngbin0315/codyssey5-1/blob/143bf3e20d3a84b5647068caf7e4e31edf146686/mini_redis.py#L54-L71">만료 정리 ↗<small>mini_redis.py · 54–71</small></a></footer></details></article>
+<article id="q13">
+<b>Q13 · 동작 원리 / 원 질문</b>
+<h2>메모리 초과 시 eviction 흐름을 단계별로 설명할 수 있는가? (used_memory 산정/갱신, LRU 제거, evicted_keys 증가 포함)</h2><section><h3>질문 풀이</h3>왜 사용량이 22이고 퇴출 수는 1인지 손으로 계산하세요.</section>
+<details open><summary>답변 · 현재 구현</summary><p>먼저 만료된 키를 정리하고 새 키와 값의 UTF-8 크기를 더합니다. 한 항목만으로도 제한을 넘으면 OOM입니다. 통과하면 기존 항목의 무게를 빼고 새 항목을 최근 위치에 추가하며 새 크기를 더합니다.</p><p>0이 아닌 한도를 넘는 동안 tail.prev가 가리키는 키를 지웁니다. _delete가 해시맵, 만료 예약, LRU를 정리하고 크기를 뺍니다. _evict에서만 퇴출 수를 한 건씩 올립니다. 설정으로 한도를 낮춰도 바로 실행합니다.</p><pre>한도 30바이트
+user:1 + Alice   = 6 + 5 = 11
+user:2 + Bob     = 6 + 3 =  9
+user:3 + Charlie = 6 + 7 = 13
+합계 33 → user:1 제거 → 22, 퇴출 1건</pre>
+<footer><h3>GitHub에서 근거 확인</h3><a target="_blank" rel="noopener" href="https://github.com/youngbin0315/codyssey5-1/blob/143bf3e20d3a84b5647068caf7e4e31edf146686/mini_redis.py#L59-L88">공통 삭제와 퇴출 ↗<small>mini_redis.py · 59–88</small></a><a target="_blank" rel="noopener" href="https://github.com/youngbin0315/codyssey5-1/blob/143bf3e20d3a84b5647068caf7e4e31edf146686/mini_redis.py#L111-L119">한도 변경 ↗<small>mini_redis.py · 111–119</small></a><a target="_blank" rel="noopener" href="https://github.com/youngbin0315/codyssey5-1/blob/143bf3e20d3a84b5647068caf7e4e31edf146686/scenarios/spec_example.txt#L1-L7">예시 입력 ↗<small>scenarios/spec_example.txt · 1–7</small></a></footer></details></article>
+<article id="q14">
+<b>Q14 · 동작 원리 / 원 질문</b>
+<h2>GET 명령어 전체 흐름을 순서대로 설명할 수 있는가? (TTL 확인 → 삭제 여부 → 값 반환 → LRU 갱신 조건)</h2><section><h3>질문 풀이</h3>반환할 문자열을 만드는 시점과 함수를 빠져나가는 시점을 구분하세요.</section>
+<details open><summary>답변 · 현재 구현</summary><p>main.py에서 입력을 받아 execute가 인자를 검사합니다. 현재 시각을 한 번 읽고 _purge로 기한이 지난 키들을 먼저 지웁니다. 그다음 store.get으로 찾습니다. 이미 만료됐거나 처음부터 없었다면 (nil)로 즉시 끝납니다.</p><p>키가 있으면 quote로 출력할 문자열을 만들고 기존 LRU 노드를 맨 앞으로 이동한 뒤 그 문자열을 반환합니다. 실제 return 이후에는 갱신할 수 없으므로 성공한 경로에서만 반환 직전에 이동합니다.</p><pre>GET a → 만료 정리 → 해시 조회
+  없음 → (nil)로 종료
+  있음 → 값 포맷 → LRU 이동 → 반환</pre>
+<footer><h3>GitHub에서 근거 확인</h3><a target="_blank" rel="noopener" href="https://github.com/youngbin0315/codyssey5-1/blob/143bf3e20d3a84b5647068caf7e4e31edf146686/main.py#L4-L18">입력 반복 ↗<small>main.py · 4–18</small></a><a target="_blank" rel="noopener" href="https://github.com/youngbin0315/codyssey5-1/blob/143bf3e20d3a84b5647068caf7e4e31edf146686/mini_redis.py#L109-L110">시각 확인 ↗<small>mini_redis.py · 109–110</small></a><a target="_blank" rel="noopener" href="https://github.com/youngbin0315/codyssey5-1/blob/143bf3e20d3a84b5647068caf7e4e31edf146686/mini_redis.py#L135-L141">성공과 실패 ↗<small>mini_redis.py · 135–141</small></a><a target="_blank" rel="noopener" href="https://github.com/youngbin0315/codyssey5-1/blob/143bf3e20d3a84b5647068caf7e4e31edf146686/tests/test_redis.py#L81-L91">경계 검증 ↗<small>tests/test_redis.py · 81–91</small></a></footer></details></article>
+<article id="q15">
+<b>Q15 · 확장 설계 / 원 질문</b>
+<h2>"만약 LRU 대신 LFU 정책을 구현한다면 자료구조를 어떻게 변경해야 하는가?"에 합리적으로 답변할 수 있는가?</h2><section><h3>질문 풀이</h3>LRU는 최근 사용 시점, LFU는 사용 횟수로 퇴출 대상을 고릅니다. 동점 처리도 정하세요.</section>
+<details open><summary>예상 답변 · 확장 제안</summary><p>키 해시맵과 만료 힙은 유지하고 Entry에 사용 횟수와 소속 그룹 참조를 둡니다. 빈도별로 이중 연결 리스트를 하나씩 만들고 비어 있지 않은 그룹도 빈도순으로 연결합니다. 새 키는 1회 그룹에 넣습니다.</p><p>조회에 성공하면 f회 그룹에서 바로 옆 f+1회 그룹으로 옮깁니다. 필요하면 그룹을 만들고 빈 그룹은 없앱니다. 최소 그룹의 꼬리를 지우면 같은 횟수 중 가장 오래된 키가 나갑니다. 만료로 최소 그룹이 비어도 다음 그룹을 바로 찾습니다.</p><pre>1회 그룹   [c, b]    3회 그룹 [a]
+GET b → 1회 [c]   2회 [b]   3회 [a]
+공간이 부족하면 c부터 제거</pre>
+<footer><h3>GitHub에서 근거 확인</h3><a target="_blank" rel="noopener" href="https://github.com/youngbin0315/codyssey5-1/blob/143bf3e20d3a84b5647068caf7e4e31edf146686/mini_redis.py#L36-L52">현재 Entry ↗<small>mini_redis.py · 36–52</small></a><a target="_blank" rel="noopener" href="https://github.com/youngbin0315/codyssey5-1/blob/143bf3e20d3a84b5647068caf7e4e31edf146686/mini_redis.py#L73-L76">현재 LRU ↗<small>mini_redis.py · 73–76</small></a><a target="_blank" rel="noopener" href="https://github.com/youngbin0315/codyssey5-1/blob/143bf3e20d3a84b5647068caf7e4e31edf146686/DEFENSE.md#L55-L57">LFU 설계 ↗<small>DEFENSE.md · 55–57</small></a></footer></details></article>
+<article id="q16">
+<b>Q16 · 확장 설계 / 원 질문</b><em>피드백 반영</em>
+<h2>"데이터가 10만 건으로 늘어나면 현재 구조에서 병목이 될 수 있는 부분은 어디이며, 어떻게 개선할 수 있는가?"에 답변할 수 있는가?</h2><section><h3>질문 풀이</h3>명령을 계산하는 시간과 결과를 내보내는 시간을 분리하세요. 분산 처리로 해결되는 일과 남는 비용을 구별합니다.</section>
+<details open><summary>예상 답변 · 확장 제안</summary><p>계산 비용부터 보겠습니다. KEYS는 262,144개 버킷을 훑고 10만 개 키를 문자열로 만듭니다. 커서로 나누면 첫 응답이 빨라지지만 모두 읽는 총량은 남습니다. 해시 확장은 버킷을 조금씩 옮기고, 동시 만료는 정리를 나누되 접근 키와 집계의 정확성을 지킵니다.</p><p>분산 처리에서는 키의 해시를 샤드 수로 나눈 나머지로 담당 프로세스나 서버를 정합니다. 서로 다른 샤드의 요청을 병렬 처리하고 전체 조회는 결과를 합칩니다. 인기 키가 몰리면 한 곳이 느려집니다. 샤드별 LRU와 메모리 한도는 전역 정책과 달라 정확히 맞추려면 조정이 필요합니다.</p><p>출력 I/O는 별도로 봅니다. 현재 CLI는 큰 문자열을 한 번에 출력합니다. 작은 묶음으로 만들어 버퍼에 모아 쓰고, 출력이 밀리면 대기열 크기를 제한해 생성을 늦춥니다. 병렬로 계산해도 한 화면에 보내는 바이트는 줄지 않습니다. 네트워크와 디스크 저장은 확장할 때의 가정입니다.</p><p>같은 입력으로 생성·인코딩·실제 쓰기와 flush를 따로 반복 측정합니다. 초당 처리량과 p99 지연, 즉 100건 중 99건이 끝나는 시간도 비교합니다. 두 번의 숫자만으로 성능이 나빠졌다고 단정할 수 없습니다.</p><pre>기존 KEYS 1회       113.3 ms
+수정 후 KEYS 1회    192.2 ms
+결과 UTF-8 크기     1,977,784 바이트
+두 실행 모두 화면 출력 제외 · 단일 측정</pre>
+<footer><h3>GitHub에서 근거 확인</h3><a target="_blank" rel="noopener" href="https://github.com/youngbin0315/codyssey5-1/blob/143bf3e20d3a84b5647068caf7e4e31edf146686/benchmark.py#L6-L20">실험 범위 ↗<small>benchmark.py · 6–20</small></a><a target="_blank" rel="noopener" href="https://github.com/youngbin0315/codyssey5-1/blob/143bf3e20d3a84b5647068caf7e4e31edf146686/main.py#L7-L17">실제 출력 ↗<small>main.py · 7–17</small></a><a target="_blank" rel="noopener" href="https://github.com/youngbin0315/codyssey5-1/blob/143bf3e20d3a84b5647068caf7e4e31edf146686/mini_redis.py#L127-L129">문자열 생성 ↗<small>mini_redis.py · 127–129</small></a><a target="_blank" rel="noopener" href="https://github.com/youngbin0315/codyssey5-1/blob/143bf3e20d3a84b5647068caf7e4e31edf146686/DEFENSE.md#L58-L68">분산 처리와 I/O ↗<small>DEFENSE.md · 58–68</small></a></footer></details></article>
+<article id="q17">
+<b>Q17 · 확장 설계 / 원 질문</b>
+<h2>"used_memory에 자료구조 오버헤드까지 포함하는 모델로 바꾸면 무엇이 달라지고, 공정한 비교/채점을 위해 어떤 보정이 필요할지" 설명할 수 있는가?</h2><section><h3>질문 풀이</h3>동일한 값을 저장해도 구현과 실행 환경에 따라 퇴출 시점이 달라지는 이유를 묻습니다.</section>
+<details open><summary>예상 답변 · 확장 제안</summary><p>현재는 키와 값의 UTF-8 길이만 셉니다. 실제 비용을 포함하면 버킷의 빈칸, 더미 노드, 참조, TTL 예약까지 공간을 씁니다. 배열이 두 배가 되는 순간 사용량이 뛰고 같은 데이터도 더 일찍 퇴출될 수 있습니다.</p><p>기능 채점에는 기존 공식을 유지하고 실제 비용을 별도 지표로 비교하겠습니다. 포함해야 한다면 런타임과 비트 수, 키 길이와 순서, TTL 비율을 고정합니다. 빈 저장소 비용을 빼고 같은 객체는 한 번만 셉니다. 항목별 표준 비용과 한도를 함께 정하고 예상 퇴출 개수를 다시 계산합니다.</p><pre>SET a 1       → 공식 사용량 2바이트
+EXPIRE a 60   → 공식 사용량 그대로 2바이트
+실제 메모리에는 만료 예약과 참조 비용이 추가됩니다.</pre>
+<footer><h3>GitHub에서 근거 확인</h3><a target="_blank" rel="noopener" href="https://github.com/youngbin0315/codyssey5-1/blob/143bf3e20d3a84b5647068caf7e4e31edf146686/mini_redis.py#L36-L52">저장 구조 ↗<small>mini_redis.py · 36–52</small></a><a target="_blank" rel="noopener" href="https://github.com/youngbin0315/codyssey5-1/blob/143bf3e20d3a84b5647068caf7e4e31edf146686/mini_redis.py#L78-L88">현행 공식 ↗<small>mini_redis.py · 78–88</small></a><a target="_blank" rel="noopener" href="https://github.com/youngbin0315/codyssey5-1/blob/143bf3e20d3a84b5647068caf7e4e31edf146686/DEFENSE.md#L70-L70">채점 보정 ↗<small>DEFENSE.md · 70–70</small></a></footer></details></article>
+<a href="#top">↑ 처음으로 돌아가기</a></div></main>
+<script>
+const cards = Array.from(document.querySelectorAll('details')), button = document.querySelector('#toggle');
+function refresh(){button.textContent=cards.some(c=>c.open)?'답변 모두 가리기':'답변 모두 펼치기'}
+cards.forEach(c=>c.ontoggle=refresh);
+button.onclick=()=>{const show=!cards.some(c=>c.open);cards.forEach(c=>c.open=show);refresh()};
+let saved;
+window.onbeforeprint=()=>{saved=cards.map(c=>c.open);cards.forEach(c=>c.open=true)};
+window.onafterprint=()=>{if(saved)cards.forEach((c,i)=>c.open=saved[i])};
+</script></body></html>

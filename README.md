@@ -1,5 +1,9 @@
 # Mini Redis
 
+[평가 연습장 HTML 다운로드](https://raw.githubusercontent.com/youngbin0315/codyssey5-1/main/DEFENSE.html) · [GitHub에서 바로 읽기](DEFENSE.md)
+
+HTML은 파일로 저장한 뒤 브라우저에서 열면 17개 질문의 답변을 가리거나 펼치고 코드 근거로 이동할 수 있다.
+
 Python 3.8 이상에서 외부 패키지 없이 실행한다. 프로그램을 종료하면 데이터가 사라진다.
 
 ```powershell
