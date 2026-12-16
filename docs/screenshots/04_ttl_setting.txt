@@ -1,0 +1,15 @@
+python main.py
+mini-redis> SET test hello
+OK
+mini-redis> TTL test
+(integer) -1
+mini-redis> EXPIRE test 10
+(integer) 1
+mini-redis> TTL test
+(integer) 9
+mini-redis> GET test
+"hello"
+mini-redis> INFO memory
+used_memory:9
+maxmemory:0
+evicted_keys:0

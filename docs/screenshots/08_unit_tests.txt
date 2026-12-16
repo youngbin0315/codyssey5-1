@@ -1,0 +1,17 @@
+python -m unittest -v
+test_errors (tests.test_redis.Commands.test_errors) ... ok
+test_expiration (tests.test_redis.Commands.test_expiration) ... ok
+test_expire_before_eviction (tests.test_redis.Commands.test_expire_before_eviction) ... ok
+test_lru (tests.test_redis.Commands.test_lru) ... ok
+test_overwrite_delete (tests.test_redis.Commands.test_overwrite_delete) ... ok
+test_strings (tests.test_redis.Commands.test_strings) ... ok
+test_rehash_preserves_lru_and_timer (tests.test_redis.RehashTests.test_rehash_preserves_lru_and_timer) ... ok
+test_reuse_collision_nodes (tests.test_redis.RehashTests.test_reuse_collision_nodes) ... ok
+test_collision_resize (tests.test_redis.Structures.test_collision_resize) ... ok
+test_heap_handles (tests.test_redis.Structures.test_heap_handles) ... ok
+test_links (tests.test_redis.Structures.test_links) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.007s
+
+OK

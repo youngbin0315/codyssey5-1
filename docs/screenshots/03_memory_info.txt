@@ -1,0 +1,19 @@
+python main.py
+mini-redis> CONFIG SET maxmemory 30
+OK
+mini-redis> SET user:1 Alice
+OK
+mini-redis> SET user:2 Bob
+OK
+mini-redis> INFO memory
+used_memory:20
+maxmemory:30
+evicted_keys:0
+mini-redis> SET user:3 Charlie
+OK
+mini-redis> GET user:1
+(nil)
+mini-redis> INFO memory
+used_memory:22
+maxmemory:30
+evicted_keys:1

@@ -1,0 +1,13 @@
+python main.py
+mini-redis> HELLO
+(error) ERR unknown command 'HELLO'
+mini-redis> GET
+(error) ERR wrong number of arguments for 'GET' command
+mini-redis> CONFIG SET maxmemory abc
+(error) ERR value is not an integer or out of range
+mini-redis> EXPIRE test 1.5
+(error) ERR value is not an integer or out of range
+mini-redis> CONFIG SET maxmemory -1
+(error) ERR value is not an integer or out of range
+mini-redis> DBSIZE
+(integer) 0

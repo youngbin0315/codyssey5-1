@@ -1,0 +1,21 @@
+python main.py
+mini-redis> CONFIG SET maxmemory 4
+OK
+mini-redis> SET a 1
+OK
+mini-redis> SET b 2
+OK
+mini-redis> GET a
+"1"
+mini-redis> SET c 3
+OK
+mini-redis> GET b
+(nil)
+mini-redis> GET a
+"1"
+mini-redis> GET c
+"3"
+mini-redis> INFO memory
+used_memory:4
+maxmemory:4
+evicted_keys:1

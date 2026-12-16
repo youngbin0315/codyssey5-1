@@ -1,0 +1,17 @@
+python main.py
+mini-redis> CONFIG SET maxmemory 2
+OK
+mini-redis> SET a 1
+OK
+mini-redis> SET a 1234
+(error) OOM command not allowed when used_memory > 'maxmemory'
+mini-redis> GET a
+"1"
+mini-redis> SET name Alice
+(error) OOM command not allowed when used_memory > 'maxmemory'
+mini-redis> GET name
+(nil)
+mini-redis> INFO memory
+used_memory:2
+maxmemory:2
+evicted_keys:0

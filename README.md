@@ -1,5 +1,7 @@
 # Mini Redis
 
+[실행 기록 9장 보기](#evidence)
+
 [평가 연습장 HTML 다운로드](https://raw.githubusercontent.com/youngbin0315/codyssey5-1/main/DEFENSE.html) · [GitHub에서 바로 읽기](DEFENSE.md)
 
 HTML은 파일로 저장한 뒤 브라우저에서 열면 17개 질문의 답변을 가리거나 펼치고 코드 근거로 이동할 수 있다.
@@ -77,3 +79,108 @@ Windows Python 3.13.2에서 user:0부터 user:99999까지 값 x로 한 번 측�
 위 표는 최초 버전의 기록이다. 체인 노드 재사용 적용 후 단일 재측정에서는 SET 2.1227초, GET 1.6674초, KEYS 0.1922초였다. KEYS 결과는 줄바꿈 LF, 마지막 개행 제외 UTF-8 1,977,784바이트다. 화면 출력은 별도 비용이며 단일 측정으로 개선 여부를 판정하지 않는다.
 
 충돌한 새 키에는 새 노드를 배정하고, 확장할 때는 기존 체인 노드를 새 버킷으로 옮긴다. [평가 연습장](DEFENSE.md)의 8번과 16번에서 재사용 경로, 샤딩과 병렬 처리, 출력 I/O의 한계를 설명한다.
+
+<a id="evidence"></a>
+
+## 실행 기록 9장
+
+실제 CLI 입력과 출력, 테스트 및 벤치마크 로그를 브라우저에서 읽기 쉽게 표시해 캡처했다. 04와 05는 같은 세션이며 나머지는 각각 새로 실행했다. 아래 제목을 열면 캡처와 텍스트 기록을 볼 수 있다.
+
+<details>
+<summary>01 · 문자열 명령 6개</summary>
+
+두 키를 넣고 user:1을 삭제하면 조회 결과는 (nil), 남은 키 수는 1이다.
+
+![문자열 명령 6개](docs/screenshots/01_basic_commands.png)
+
+[입출력 기록 열기](docs/screenshots/01_basic_commands.txt)
+
+</details>
+
+<details>
+<summary>02 · LRU 자동 퇴출</summary>
+
+GET a로 최근 사용 순서가 바뀌어 b가 퇴출된다.
+
+![LRU 자동 퇴출](docs/screenshots/02_lru_eviction.png)
+
+[입출력 기록 열기](docs/screenshots/02_lru_eviction.txt)
+
+</details>
+
+<details>
+<summary>03 · 메모리 사용량</summary>
+
+20바이트에 13바이트를 더한 뒤 11바이트를 퇴출해 22바이트가 남는다.
+
+![메모리 사용량](docs/screenshots/03_memory_info.png)
+
+[입출력 기록 열기](docs/screenshots/03_memory_info.txt)
+
+</details>
+
+<details>
+<summary>04 · TTL 설정 전후</summary>
+
+기한이 없으면 -1이다. 10초를 설정하면 남은 초를 내림해 9가 표시된다.
+
+![TTL 설정 전후](docs/screenshots/04_ttl_setting.png)
+
+[입출력 기록 열기](docs/screenshots/04_ttl_setting.txt)
+
+</details>
+
+<details>
+<summary>05 · TTL 만료 후</summary>
+
+04와 같은 세션에서 10.50초 기다렸다. TTL은 -2이고 사용량과 퇴출 수는 모두 0이다.
+
+![TTL 만료 후](docs/screenshots/05_ttl_expired.png)
+
+[입출력 기록 열기](docs/screenshots/05_ttl_expired.txt)
+
+</details>
+
+<details>
+<summary>06 · 잘못된 입력</summary>
+
+명령 이름, 인자 개수, 정수 형식과 음수 제한을 검사한다.
+
+![잘못된 입력](docs/screenshots/06_error_handling.png)
+
+[입출력 기록 열기](docs/screenshots/06_error_handling.txt)
+
+</details>
+
+<details>
+<summary>07 · OOM과 기존 값 보존</summary>
+
+2바이트 한도를 넘는 덮어쓰기와 신규 저장 모두 실패하고 기존 값과 퇴출 수는 유지된다.
+
+![OOM과 기존 값 보존](docs/screenshots/07_oom.png)
+
+[입출력 기록 열기](docs/screenshots/07_oom.txt)
+
+</details>
+
+<details>
+<summary>08 · 단위 테스트</summary>
+
+충돌 노드 재사용과 만료 예약 유지 검사를 포함해 11개가 통과했다.
+
+![단위 테스트](docs/screenshots/08_unit_tests.png)
+
+[입출력 기록 열기](docs/screenshots/08_unit_tests.txt)
+
+</details>
+
+<details>
+<summary>09 · 10만 키 벤치마크</summary>
+
+별도 실행에서 KEYS 결과 생성은 315.6ms였다. 출력 크기는 1,977,784바이트이며 화면에 쓰는 시간은 제외했다. 실행마다 시간은 달라진다.
+
+![10만 키 벤치마크](docs/screenshots/09_benchmark.png)
+
+[입출력 기록 열기](docs/screenshots/09_benchmark.txt)
+
+</details>

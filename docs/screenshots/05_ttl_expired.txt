@@ -1,0 +1,12 @@
+python main.py
+# Same session as 04, waited 10.50 s
+mini-redis> GET test
+(nil)
+mini-redis> TTL test
+(integer) -2
+mini-redis> DBSIZE
+(integer) 0
+mini-redis> INFO memory
+used_memory:0
+maxmemory:0
+evicted_keys:0

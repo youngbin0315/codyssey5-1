@@ -1,0 +1,6 @@
+python benchmark.py
+SET user:{} x 3.7932 s
+GET user:{} 1.5918 s
+KEYS 0.3156 s
+KEYS UTF-8 bytes (LF, no trailing newline) 1977784
+capacity, empty, single, longest 262144 177986 69884 5

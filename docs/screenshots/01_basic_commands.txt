@@ -1,0 +1,20 @@
+python main.py
+mini-redis> SET user:1 Alice
+OK
+mini-redis> SET user:2 Bob
+OK
+mini-redis> GET user:1
+"Alice"
+mini-redis> EXISTS user:2
+(integer) 1
+mini-redis> DBSIZE
+(integer) 2
+mini-redis> KEYS
+1. "user:2"
+2. "user:1"
+mini-redis> DEL user:1
+(integer) 1
+mini-redis> GET user:1
+(nil)
+mini-redis> DBSIZE
+(integer) 1
